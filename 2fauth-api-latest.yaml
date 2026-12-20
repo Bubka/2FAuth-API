@@ -2606,7 +2606,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/id'
     post:
-      summary: ''
+      summary: Generate SSO to local account conversion link
       operationId: post-users-id-sso-conversion
       responses:
         '200':
@@ -2648,11 +2648,12 @@ paths:
           label: admin
       tags:
         - users
+  '/api/v1/users/{id}/email/verification-link':
     parameters:
       - $ref: '#/components/parameters/id'
     post:
       summary: Send email verification link
-      operationId: post-users-id-verification-link
+      operationId: post-users-id-email-verification-link
       responses:
         '204':
           description: No Content
@@ -2677,7 +2678,7 @@ paths:
     parameters:
       - $ref: '#/components/parameters/id'
     patch:
-      summary: Update SSO id of a user account
+      summary: Update OAuth id of an SSO user
       operationId: patch-users-id-sso-id
       responses:
         '200':
@@ -2727,7 +2728,7 @@ paths:
       - $ref: '#/components/parameters/id'
     patch:
       summary: Update the email address of a user
-      operationId: patch-users-id-sso-id
+      operationId: patch-users-id-email
       responses:
         '200':
           description: OK
@@ -3083,6 +3084,7 @@ components:
               otp_type: totp
               generated_at: 1631304659
               period: 30
+      description: A single 2FA account
     2FAccountUpdate:
       title: Update 2FA Account schema
       type: object
