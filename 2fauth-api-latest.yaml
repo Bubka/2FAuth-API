@@ -2628,6 +2628,30 @@ paths:
       x-badges:
         - color: orange
           label: admin
+  '/api/v1/users/{id}/verification-link':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    post:
+      summary: Send email verification link
+      operationId: post-users-id-verification-link
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      description: |-
+        Sends a verification link to the email address of an unverified account.
+
+        `/users` endpoints are restricted to user with an `Administrator` role.
+      x-badges:
+        - color: orange
+          label: admin
   '/api/v1/users/{id}/sso-id':
     parameters:
       - $ref: '#/components/parameters/id'
