@@ -399,6 +399,69 @@ paths:
       tags:
         - twofaccounts
       description: Deletes a 2FA account of the authenticated user.
+  '/api/v1/towfaccounts/{id}/favorite':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    patch:
+      summary: ''
+      operationId: patch-towfaccounts-id-favorite
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/2FAccountRead'
+              examples:
+                Example:
+                  value:
+                    id: 1
+                    service: MySite
+                    account: john.doe
+                    icon: ZMlzmrPsrWSWVt4fZouFVrt2w38D0PnXiyZQvDcY.png
+                    otp_type: totp
+                    secret: GJTGC5LUNA
+                    digits: 6
+                    algorithm: sha1
+                    period: 30
+                    counter: null
+                    group_id: 1
+                    is_borrowed: true
+                    shared_by: string
+                    is_favorite: true
+                    is_shared: true
+                    is_shared_with_all: true
+                    otp:
+                      - password: '225897'
+                        next_password: '958857'
+                        otp_type: totp
+                        generated_at: 1631304659
+                        period: 30
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      description: Set the favorite status of a 2FA account.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-examples:
+                Example 1:
+                  is_favorite: true
+              properties:
+                is_favorite:
+                  type: boolean
+                  description: Weither or not the 2FA account is set as favorite
+            examples:
+              Example:
+                value:
+                  is_favorite: true
   '/api/v1/twofaccounts/{id}/otp':
     parameters:
       - $ref: '#/components/parameters/id'
@@ -2754,6 +2817,11 @@ components:
           x-stoplight:
             id: sx1ttjsrwfhr9
           properties:
+            is_favorite:
+              type: boolean
+              x-stoplight:
+                id: 5rbxvk0v3ym1h
+              description: Indicates if the account is set as favorite
             is_borrowed:
               type: boolean
               x-stoplight:
