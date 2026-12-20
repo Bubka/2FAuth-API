@@ -2675,6 +2675,55 @@ paths:
               Example:
                 value:
                   oauth_id: string
+  '/api/v1/users/{id}/email':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    patch:
+      summary: Update the email address of a user
+      operationId: patch-users-id-sso-id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserManagerRead'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      description: |-
+        Update the email address of a user.
+
+        `/users` endpoints are restricted to user with an `Administrator` role.
+      x-badges:
+        - color: orange
+          label: admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  x-stoplight:
+                    id: 5wu2rjwj8aaib
+                  description: The new email address of the user account.
+                  format: email
+                  maxLength: 191
+              required:
+                - email
+            examples:
+              Example:
+                value:
+                  email: john@example.org
   '/api/v1/users/{id}/authentications':
     parameters:
       - name: id
