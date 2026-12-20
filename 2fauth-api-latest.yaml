@@ -2584,6 +2584,50 @@ paths:
       x-badges:
         - color: orange
           label: admin
+  '/api/v1/users/{id}/sso-conversion':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    post:
+      summary: ''
+      operationId: post-users-id-sso-conversion
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples:
+                  Example 1:
+                    link: 'http://localhost:80/user/sso/convert?token=cef216572db31efea590fb266fc82582274b751353700f8723e9931ab39c9ef9&email=edouard%40ganeau.me'
+                    expires_in: 1440
+                properties:
+                  link:
+                    type: string
+                    description: The link to provide to the user who wants to convert its SSO account to a local account.
+                  expires_in:
+                    type: integer
+                    description: The expiration time of the link in minute.
+              examples:
+                Example:
+                  value:
+                    link: 'http://2fauth.url/user/sso/convert?token=cef216572dbb39c9ef9&email=john%40example.org'
+                    expires_in: 1440
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      description: |-
+        Generates a link letting an SSO user turn its account into a local account.
+
+        `/users` endpoints are restricted to user with an `Administrator` role.
+      x-badges:
+        - color: orange
+          label: admin
   '/api/v1/users/{id}/authentications':
     parameters:
       - name: id
