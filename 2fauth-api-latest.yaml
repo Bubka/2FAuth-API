@@ -2291,6 +2291,7 @@ paths:
                       name: John
                       email: user@example.com
                       oauth_provider: string
+                      oauth_id: string
                       preferences:
                         preference_name_1: string
                         preference_name_2: 0
@@ -2305,6 +2306,7 @@ paths:
                       name: Jane
                       email: jane@example.com
                       oauth_provider: null
+                      oauth_id: null
                       preferences:
                         preference_name_1: string
                         preference_name_2: 0
@@ -2352,6 +2354,7 @@ paths:
                     name: John
                     email: johndoe@example.com
                     oauth_provider: null
+                    oauth_id: null
                     preferences:
                       preference_name_1: string
                       preference_name_2: 0
@@ -2408,6 +2411,7 @@ paths:
                     name: John
                     email: user@example.com
                     oauth_provider: string
+                    oauth_id: string
                     preferences:
                       preference_name_1: string
                       preference_name_2: 0
@@ -2474,6 +2478,7 @@ paths:
                     name: John
                     email: user@example.com
                     oauth_provider: string
+                    oauth_id: string
                     preferences:
                       preference_name_1: string
                       preference_name_2: 0
@@ -2544,6 +2549,7 @@ paths:
                     name: John
                     email: user@example.com
                     oauth_provider: string
+                    oauth_id: string
                     preferences:
                       preference_name_1: string
                       preference_name_2: 0
@@ -2687,6 +2693,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserManagerRead'
+              examples:
+                Example:
+                  value:
+                    id: 0
+                    name: John
+                    email: user@example.com
+                    oauth_provider: string
+                    preferences:
+                      preference_name_1: string
+                      preference_name_2: 0
+                      preference_name_3: true
+                    is_admin: false
+                    twofaccounts_count: 0
+                    oauth_id: string
+                    last_seen_at: string
+                    created_at: string
+                    email_verification_satisfied: true
+                    pending_email: null
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
