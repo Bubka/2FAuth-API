@@ -462,6 +462,8 @@ paths:
               Example:
                 value:
                   is_favorite: true
+      tags:
+        - twofaccounts
   '/api/v1/twofaccounts/{id}/otp':
     parameters:
       - $ref: '#/components/parameters/id'
@@ -2628,7 +2630,8 @@ paths:
       x-badges:
         - color: orange
           label: admin
-  '/api/v1/users/{id}/verification-link':
+      tags:
+        - users
     parameters:
       - $ref: '#/components/parameters/id'
     post:
@@ -2652,6 +2655,8 @@ paths:
       x-badges:
         - color: orange
           label: admin
+      tags:
+        - users
   '/api/v1/users/{id}/sso-id':
     parameters:
       - $ref: '#/components/parameters/id'
@@ -2699,6 +2704,8 @@ paths:
               Example:
                 value:
                   oauth_id: string
+      tags:
+        - users
   '/api/v1/users/{id}/email':
     parameters:
       - $ref: '#/components/parameters/id'
@@ -2748,6 +2755,8 @@ paths:
               Example:
                 value:
                   email: john@example.org
+      tags:
+        - users
   '/api/v1/users/{id}/authentications':
     parameters:
       - name: id
