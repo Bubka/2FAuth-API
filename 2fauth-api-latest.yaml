@@ -2130,6 +2130,8 @@ paths:
                       preference_name_2: 0
                       preference_name_3: true
                     is_admin: false
+                    email_verification_satisfied: false
+                    pending_email: null
         '401':
           $ref: '#/components/responses/Unauthorized'
       operationId: get-user
@@ -2294,6 +2296,8 @@ paths:
                         preference_name_2: 0
                         preference_name_3: true
                       is_admin: false
+                      email_verification_satisfied: true
+                      pending_email: null
                       twofaccounts_count: 5
                       last_seen_at: Yesterday
                       created_at: string
@@ -2306,6 +2310,8 @@ paths:
                         preference_name_2: 0
                         preference_name_3: true
                       is_admin: true
+                      email_verification_satisfied: true
+                      pending_email: null
                       twofaccounts_count: 10
                       last_seen_at: Today
                       created_at: string
@@ -2351,6 +2357,8 @@ paths:
                       preference_name_2: 0
                       preference_name_3: true
                     is_admin: true
+                    email_verification_satisfied: false
+                    pending_email: null
                     twofaccounts_count: 0
                     last_seen_at: string
                     created_at: string
@@ -2379,6 +2387,8 @@ paths:
                   password: P4sSw0rD
                   password_confirmation: P4sSw0rD
                   is_admin: true
+                  email_verification_satisfied: true
+                  pending_email: null
   '/api/v1/users/{id}':
     parameters:
       - $ref: '#/components/parameters/id'
@@ -2403,6 +2413,8 @@ paths:
                       preference_name_2: 0
                       preference_name_3: true
                     is_admin: false
+                    email_verification_satisfied: true
+                    pending_email: null
                     twofaccounts_count: 0
                     last_seen_at: string
                     created_at: string
@@ -2467,6 +2479,8 @@ paths:
                       preference_name_2: 0
                       preference_name_3: true
                     is_admin: true
+                    email_verification_satisfied: true
+                    pending_email: null
                     twofaccounts_count: 0
                     last_seen_at: string
                     created_at: string
@@ -2535,6 +2549,8 @@ paths:
                       preference_name_2: 0
                       preference_name_3: true
                     is_admin: true
+                    email_verification_satisfied: true
+                    pending_email: null
                     twofaccounts_count: 0
                     last_seen_at: string
                     created_at: string
@@ -3627,6 +3643,8 @@ components:
             preference_name_2: 0
             preference_name_3: true
           is_admin: false
+          email_verification_satisfied: true
+          pending_email: null
       description: A single user resource
       properties:
         id:
@@ -3662,6 +3680,18 @@ components:
           type: boolean
           default: false
           description: The user has administrator rights or not
+        email_verification_satisfied:
+          type: boolean
+          x-stoplight:
+            id: gj50pxyes3iyl
+          description: The status of the email verification
+        pending_email:
+          type:
+            - string
+            - 'null'
+          x-stoplight:
+            id: 3ox7z301uc02r
+          description: New email address awaiting validation
       required:
         - id
         - name
@@ -3669,6 +3699,8 @@ components:
         - oauth_provider
         - preferences
         - is_admin
+        - email_verification_satisfied
+        - pending_email
     UserStore:
       title: Store User schema
       x-stoplight:
