@@ -2628,6 +2628,53 @@ paths:
       x-badges:
         - color: orange
           label: admin
+  '/api/v1/users/{id}/sso-id':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    patch:
+      summary: Update SSO id of a user account
+      operationId: patch-users-id-sso-id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserManagerRead'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      description: |-
+        Update the OAuth id of an SSO user.
+
+        `/users` endpoints are restricted to user with an `Administrator` role.
+      x-badges:
+        - color: orange
+          label: admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                oauth_id:
+                  type: string
+                  x-stoplight:
+                    id: 5wu2rjwj8aaib
+                  description: The new OAuth ID of the user account.
+              required:
+                - oauth_id
+            examples:
+              Example:
+                value:
+                  oauth_id: string
   '/api/v1/users/{id}/authentications':
     parameters:
       - name: id
@@ -3582,6 +3629,13 @@ components:
             twofaccounts_count:
               type: integer
               description: Number of 2FA accounts registered
+            oauth_id:
+              type:
+                - string
+                - 'null'
+              x-stoplight:
+                id: d5um6qzr5z69v
+              description: 'The OAUTH id for SSO, if relevant'
             last_seen_at:
               type: string
               description: Last time the user was seen
@@ -3590,6 +3644,7 @@ components:
               description: Time of user registration
           required:
             - twofaccounts_count
+            - oauth_id
             - last_seen_at
             - created_at
       examples:
@@ -3603,6 +3658,7 @@ components:
             preference_name_3: true
           is_admin: false
           twofaccounts_count: 10
+          oauth_id: string
           last_seen_at: 1 weeks ago
           created_at: 3 weeks ago
     UserManagerCollection:
