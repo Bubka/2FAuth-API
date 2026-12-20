@@ -438,6 +438,57 @@ paths:
         Returns a fresh One-Time Password for the 2FA account matching the specified ID.
 
         The account can be an account owned by the authenticated user or an account shared with him (when Sharing is enabled).
+  '/api/v1/twofaccounts/{id}/otp-logs':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      summary: Your GET endpoint
+      tags:
+        - twofaccounts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OtpGenerationLog'
+                  x-stoplight:
+                    id: ens5ftn5ckird
+              examples:
+                Example:
+                  value:
+                    - requester_name: John
+                      requester_email: john@example.org
+                      owner_name: Jane
+                      owner_email: jane@example.org
+                      ip_address: 127.0.0.1
+                      generated_at: '2026-12-19T18:22:18.000000Z'
+                      otp_type: totp
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      operationId: get-twofaccounts-id-otp-logs
+      description: Lists OTP generation log records.
+      requestBody:
+        content: {}
+      parameters:
+        - schema:
+            type: number
+          in: query
+          description: Maximum number of log records to return
+          name: limit
+        - schema:
+            type: number
+          in: query
+          name: period
+          description: Length of the time span (in months) over which log records to return have occurred
   '/api/v1/twofaccounts/{id}/owner':
     patch:
       summary: Transfer ownership
@@ -3113,6 +3164,60 @@ components:
       required:
         - password
         - otp_type
+    OtpGenerationLog:
+      type: object
+      x-stoplight:
+        id: 9ccargomb5hcx
+      x-examples:
+        Example 1:
+          requester_name: John
+          requester_email: john@example.org
+          owner_name: Jane
+          owner_email: jane@example.org
+          ip_address: 127.0.0.1
+          generated_at: '2026-12-19T18:22:18.000000Z'
+          otp_type: totp
+      description: Single OTP generation log entry
+      examples:
+        - requester_name: John
+          requester_email: john@example.org
+          owner_name: Jane
+          owner_email: jane@example.org
+          ip_address: 127.0.0.1
+          generated_at: '2026-12-19T18:22:18.000000Z'
+          otp_type: totp
+      properties:
+        requester_name:
+          type: string
+          description: Name of the user who requested the OTP generation
+          example: john
+        requester_email:
+          type: string
+          description: Email of the user who requested the OTP generation
+          example: john@example.org
+        owner_name:
+          type: string
+          description: Name of the user who own the 2FA account
+          example: jane
+        owner_email:
+          type: string
+          description: Email of the user who own the 2FA account
+          example: jane@example.org
+        ip_address:
+          type: string
+          description: IP address of the user who requested the OTP generation
+          example: 127.0.0.1
+        generated_at:
+          type: string
+          description: Date and time of the OTP generation
+          example: '2026-12-19T18:22:18.000000Z'
+        otp_type:
+          type: string
+          description: OTP type
+          example: totp
+          enum:
+            - totp
+            - hotp
     OtpauthUri:
       title: OtpauthUri schema
       type: object
