@@ -1,5 +1,30 @@
 # Change log
 
+## [1.11.0] - 2026-12-22
+
+### Added
+
+- `/api/v1/twofaccounts/{id}/otp-logs` GET path
+- `/api/v1/towfaccounts/{id}/favorite` PATCH path
+- `/api/v1/users/{id}/sso-conversion` POST path
+- `/api/v1/users/{id}/sso-id` PATCH path
+- `/api/v1/users/{id}/email` PATCH path
+- `/api/v1/users/{id}/email/verification-link` POST path
+- `email_verification_satisfied` and `pending_email` properties in `Users` resource description.
+
+## [1.10.0] - 2026-06-08
+
+### Added
+
+- `is_borrowed`, `shared_by`, `is_shared` and `is_shared_with_all` properties in `2FAccount` resource description.  
+  See GET `/api/v1/twofaccounts/{id}` and GET `/api/v1/twofaccounts`
+- `/api/v1/twofaccounts/{id}/owner` PATCH path
+- `/api/v1/twofaccounts/{id}/recipients` GET path
+- `/api/v1/twofaccounts/{id}/shares` GET, POST, DELETE paths
+- `/api/v1/twofaccounts/{id}/shares/all` POST path
+- `/api/v1/twofaccounts/{id}/shares/{userid}` DELETE path
+- Documentation for `/api/v1/features` GET path
+
 ## [1.9.0] - 2026-01-10
 
 ### Added
